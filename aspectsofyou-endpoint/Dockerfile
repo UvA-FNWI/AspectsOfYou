@@ -1,4 +1,4 @@
-﻿FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-env
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-env
 WORKDIR /app
 
 # Copy csproj and restore as distinct layers
@@ -10,7 +10,7 @@ COPY . ./
 RUN dotnet publish -c Release -o out UvA.AspectsOfYou.Endpoint.csproj
 
 # Build runtime image
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 # Npgsql may dlopen libgssapi_krb5 for optional GSS/Kerberos; slim images omit it.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libgssapi-krb5-2 \
